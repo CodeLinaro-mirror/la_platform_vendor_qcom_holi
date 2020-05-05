@@ -7,8 +7,8 @@
 # Set SYSTEMEXT_SEPARATE_PARTITION_ENABLE if was not already set (set earlier via build.sh).
 SYSTEMEXT_SEPARATE_PARTITION_ENABLE ?= false
 
-TARGET_BOARD_PLATFORM := lahaina
-TARGET_BOOTLOADER_BOARD_NAME := lahaina
+TARGET_BOARD_PLATFORM := holi
+TARGET_BOOTLOADER_BOARD_NAME := holi
 
 TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-a
@@ -26,7 +26,7 @@ TARGET_NO_BOOTLOADER := false
 TARGET_USES_UEFI := true
 TARGET_NO_KERNEL := false
 
--include $(QCPATH)/common/lahaina/BoardConfigVendor.mk
+-include $(QCPATH)/common/holi/BoardConfigVendor.mk
 
 USE_OPENGL_RENDERER := true
 
@@ -63,15 +63,15 @@ ifeq ($(ENABLE_AB), true)
 AB_OTA_UPDATER := true
 
 ifeq ($(SYSTEMEXT_SEPARATE_PARTITION_ENABLE), true)
-TARGET_RECOVERY_FSTAB := device/qcom/lahaina/recovery.fstab
+TARGET_RECOVERY_FSTAB := device/qcom/holi/recovery.fstab
 else
-TARGET_RECOVERY_FSTAB := device/qcom/lahaina/recovery_noSysext.fstab
+TARGET_RECOVERY_FSTAB := device/qcom/holi/recovery_noSysext.fstab
 endif
 else
 ifeq ($(SYSTEMEXT_SEPARATE_PARTITION_ENABLE), true)
-TARGET_RECOVERY_FSTAB := device/qcom/lahaina/recovery_non_AB.fstab
+TARGET_RECOVERY_FSTAB := device/qcom/holi/recovery_non_AB.fstab
 else
-TARGET_RECOVERY_FSTAB := device/qcom/lahaina/recovery_non_AB_noSysext.fstab
+TARGET_RECOVERY_FSTAB := device/qcom/holi/recovery_non_AB_noSysext.fstab
 endif
 BOARD_CACHEIMAGE_PARTITION_SIZE := 268435456
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
@@ -128,7 +128,7 @@ BOARD_FLASH_BLOCK_SIZE := 131072 # (BOARD_KERNEL_PAGESIZE * 64)
 #    $(KERNEL_MODULES_OUT)/audio_rx_macro.ko \
 #    $(KERNEL_MODULES_OUT)/audio_tx_macro.ko \
 #    $(KERNEL_MODULES_OUT)/audio_native.ko \
-#    $(KERNEL_MODULES_OUT)/audio_machine_lahaina.ko \
+#    $(KERNEL_MODULES_OUT)/audio_machine_holi.ko \
 #    $(KERNEL_MODULES_OUT)/audio_snd_event.ko \
 #    $(KERNEL_MODULES_OUT)/qca_cld3_wlan.ko \
 #    $(KERNEL_MODULES_OUT)/wil6210.ko \
@@ -159,19 +159,19 @@ VENDOR_RAMDISK_KERNEL_MODULES := proxy-consumer.ko \
                                 clk-dummy.ko \
 				clk-qcom.ko \
 				clk-rpmh.ko \
-				gcc-lahaina.ko \
-				qnoc-lahaina.ko \
+				gcc-holi.ko \
+				qnoc-holi.ko \
 				icc-bcm-voter.ko \
 				icc-rpmh.ko \
 				pinctrl-msm.ko \
-				pinctrl-lahaina.ko \
+				pinctrl-holi.ko \
 				_qcom_scm.ko \
 				secure_buffer.ko \
 				iommu-logger.ko \
 				qcom-arm-smmu-mod.ko \
 				phy-qcom-ufs.ko \
 				phy-qcom-ufs-qrbtc-sdm845.ko \
-				phy-qcom-ufs-qmp-v4-lahaina.ko\
+				phy-qcom-ufs-qmp-v4-holi.ko\
 				ufshcd-crypto-qti.ko \
 				crypto-qti-common.ko \
 				crypto-qti-hwkm.ko \
@@ -264,10 +264,10 @@ ifeq ($(TARGET_USES_QMAA), true)
 ifneq ($(TARGET_USES_QMAA_OVERRIDE_WLAN), true)
 include device/qcom/wlan/default/BoardConfigWlan.mk
 else
-include device/qcom/wlan/lahaina/BoardConfigWlan.mk
+include device/qcom/wlan/holi/BoardConfigWlan.mk
 endif
 else
-include device/qcom/wlan/lahaina/BoardConfigWlan.mk
+include device/qcom/wlan/holi/BoardConfigWlan.mk
 endif
 endif
 

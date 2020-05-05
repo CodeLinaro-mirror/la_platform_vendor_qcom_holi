@@ -1,5 +1,5 @@
 PRODUCT_MAKEFILES := \
-   $(LOCAL_DIR)/lahaina.mk
+   $(LOCAL_DIR)/holi.mk
 
 COMMON_LUNCH_CHOICES := \
-        lahaina-userdebug
+        holi-userdebug

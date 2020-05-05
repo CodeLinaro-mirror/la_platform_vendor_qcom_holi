@@ -129,10 +129,10 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
 
 ###########
 # Target naming
-PRODUCT_NAME := lahaina
-PRODUCT_DEVICE := lahaina
+PRODUCT_NAME := holi
+PRODUCT_DEVICE := holi
 PRODUCT_BRAND := qti
-PRODUCT_MODEL := Lahaina for arm64
+PRODUCT_MODEL := Holi for arm64
 
 PRODUCT_PACKAGES += android.hardware.configstore@1.1-service
 
@@ -143,10 +143,10 @@ ifeq ($(TARGET_USES_QMAA), true)
 ifneq ($(TARGET_USES_QMAA_OVERRIDE_WLAN), true)
 include device/qcom/wlan/default/wlan.mk
 else
-include device/qcom/wlan/lahaina/wlan.mk
+include device/qcom/wlan/holi/wlan.mk
 endif
 else
-include device/qcom/wlan/lahaina/wlan.mk
+include device/qcom/wlan/holi/wlan.mk
 endif
 
 
@@ -162,11 +162,11 @@ TARGET_USES_AOSP_FOR_AUDIO := true
 -include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/common/default.mk
 else
 # Audio hal configuration file
--include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/lahaina/lahaina.mk
+-include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/holi/holi.mk
 endif
 else
 # Audio hal configuration file
--include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/lahaina/lahaina.mk
+-include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/holi/holi.mk
 endif
 
 TARGET_USES_QCOM_BSP := false
@@ -193,7 +193,7 @@ KERNEL_SD_LLVM_SUPPORT := false
 ###########
 # Target configurations
 
-QCOM_BOARD_PLATFORMS += lahaina
+QCOM_BOARD_PLATFORMS += holi
 
 TARGET_USES_QSSI := true
 
@@ -280,14 +280,14 @@ PRODUCT_PACKAGES += android.hardware.camera.provider@2.4-impl
 # Enable binderized camera HAL
 PRODUCT_PACKAGES += android.hardware.camera.provider@2.4-service_64
 
-DEVICE_FRAMEWORK_MANIFEST_FILE := device/qcom/lahaina/framework_manifest.xml
+DEVICE_FRAMEWORK_MANIFEST_FILE := device/qcom/holi/framework_manifest.xml
 
-DEVICE_MANIFEST_FILE := device/qcom/lahaina/manifest.xml
+DEVICE_MANIFEST_FILE := device/qcom/holi/manifest.xml
 
 # QCV allows multiple chipsets to be supported on a single vendor.
-# Add vintf device manifests for chipsets in Lahaina QCV family below.
-DEVICE_MANIFEST_SKUS := lahaina
-DEVICE_MANIFEST_LAHAINA_FILES := device/qcom/lahaina/manifest_lahaina.xml
+# Add vintf device manifests for chipsets in Holi QCV family below.
+DEVICE_MANIFEST_SKUS := holi
+DEVICE_MANIFEST_HOLI_FILES := device/qcom/holi/manifest_holi.xml
 
 DEVICE_MATRIX_FILE   := device/qcom/common/compatibility_matrix.xml
 
@@ -316,7 +316,7 @@ DEVICE_MATRIX_FILE   := device/qcom/common/compatibility_matrix.xml
 #AUDIO_DLKM += audio_va_macro.ko
 #AUDIO_DLKM += audio_rx_macro.ko
 #AUDIO_DLKM += audio_tx_macro.ko
-#AUDIO_DLKM += audio_machine_lahaina.ko
+#AUDIO_DLKM += audio_machine_holi.ko
 #AUDIO_DLKM += audio_snd_event.ko
 
 PRODUCT_PACKAGES += $(AUDIO_DLKM)
@@ -387,7 +387,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     persist.vendor.radio.enableadvancedscan=true
 
 PRODUCT_COPY_FILES += \
-    device/qcom/lahaina/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
+    device/qcom/holi/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
 
 ###################################################################################
 # This is the End of target.mk file.
