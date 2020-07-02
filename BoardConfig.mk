@@ -5,7 +5,7 @@
 # TODO(b/124534788): Temporarily allow eng and debug LOCAL_MODULE_TAGS
 
 # Set SYSTEMEXT_SEPARATE_PARTITION_ENABLE if was not already set (set earlier via build.sh).
-SYSTEMEXT_SEPARATE_PARTITION_ENABLE ?= false
+SYSTEMEXT_SEPARATE_PARTITION_ENABLE = true
 
 TARGET_BOARD_PLATFORM := holi
 TARGET_BOOTLOADER_BOARD_NAME := holi
@@ -94,7 +94,7 @@ BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
 BOARD_BOOTIMAGE_PARTITION_SIZE := 0x06000000
 BOARD_VENDOR_BOOTIMAGE_PARTITION_SIZE := 0x06000000
-BOARD_USERDATAIMAGE_PARTITION_SIZE := 48318382080
+BOARD_USERDATAIMAGE_PARTITION_SIZE := 17179869184
 BOARD_PERSISTIMAGE_PARTITION_SIZE := 33554432
 BOARD_PERSISTIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_METADATAIMAGE_PARTITION_SIZE := 16777216
@@ -185,7 +185,7 @@ endif
 TARGET_USES_ION := true
 TARGET_USES_NEW_ION_API :=true
 
-BOARD_KERNEL_CMDLINE := console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0x98c000 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 androidboot.usbcontroller=a600000.dwc3 swiotlb=2048 loop.max_part=7 cgroup.memory=nokmem,nosocket
+BOARD_KERNEL_CMDLINE := console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0x04C8C000 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 androidboot.usbcontroller=a600000.dwc3 swiotlb=2048 loop.max_part=7 cgroup.memory=nokmem,nosocket
 
 BOARD_KERNEL_BASE        := 0x00000000
 BOARD_KERNEL_PAGESIZE    := 4096
@@ -259,17 +259,17 @@ SOONG_CONFIG_ufsbsg_ufsframework := bsg
 #-----------------------------------------------------------------
 # wlan specific
 #-----------------------------------------------------------------
-ifeq ($(strip $(BOARD_HAS_QCOM_WLAN)),true)
-ifeq ($(TARGET_USES_QMAA), true)
-ifneq ($(TARGET_USES_QMAA_OVERRIDE_WLAN), true)
-include device/qcom/wlan/default/BoardConfigWlan.mk
-else
-include device/qcom/wlan/holi/BoardConfigWlan.mk
-endif
-else
-include device/qcom/wlan/holi/BoardConfigWlan.mk
-endif
-endif
+#ifeq ($(strip $(BOARD_HAS_QCOM_WLAN)),true)
+#ifeq ($(TARGET_USES_QMAA), true)
+#ifneq ($(TARGET_USES_QMAA_OVERRIDE_WLAN), true)
+#include device/qcom/wlan/default/BoardConfigWlan.mk
+#else
+#include device/qcom/wlan/holi/BoardConfigWlan.mk
+#endif
+#else
+#include device/qcom/wlan/holi/BoardConfigWlan.mk
+#endif
+#endif
 
 #################################################################################
 # This is the End of BoardConfig.mk file.
@@ -282,6 +282,7 @@ endif
 
 BUILD_BROKEN_DUP_RULES := true
 BUILD_BROKEN_NINJA_USES_ENV_VARS := TEMPORARY_DISABLE_PATH_RESTRICTIONS
+BUILD_BROKEN_NINJA_USES_ENV_VARS += RTIC_MPGEN
 BUILD_BROKEN_PREBUILT_ELF_FILES := true
 
 # KEYSTONE(If43215c7f384f24e7adeeabdbbb1790f174b2ec1,b/147756744)
@@ -292,4 +293,4 @@ BUILD_BROKEN_USES_BUILD_HOST_STATIC_LIBRARY := true
 BUILD_BROKEN_USES_BUILD_HOST_EXECUTABLE := true
 BUILD_BROKEN_USES_BUILD_COPY_HEADERS := true
 
-include device/qcom/sepolicy/SEPolicy.mk
+include device/qcom/sepolicy_vndr/SEPolicy.mk

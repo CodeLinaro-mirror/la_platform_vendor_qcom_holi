@@ -6,8 +6,14 @@ ALLOW_MISSING_DEPENDENCIES=true
 # Default Android A/B configuration
 ENABLE_AB ?= true
 
-ENABLE_VIRTUAL_AB := true
+ENABLE_VIRTUAL_AB := false
+
+ifeq ($(ENABLE_VIRTUAL_AB), true)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
+endif
+
+#Enable vm support
+TARGET_ENABLE_VM_SUPPORT := true
 
 # For QSSI builds, we should skip building the system image. Instead we build the
 # "non-system" images (that we support).
@@ -34,7 +40,7 @@ TARGET_SKIP_OTA_PACKAGE := true
 BOARD_AVB_ENABLE := true
 
 # Set SYSTEMEXT_SEPARATE_PARTITION_ENABLE if was not already set (set earlier via build.sh).
-SYSTEMEXT_SEPARATE_PARTITION_ENABLE ?= false
+SYSTEMEXT_SEPARATE_PARTITION_ENABLE = true
 
 ###########
 #QMAA flags starts
@@ -116,6 +122,7 @@ BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := SHA256_RSA2048
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
 
+$(call inherit-product, build/make/target/product/gsi_keys.mk)
 
 BOARD_HAVE_BLUETOOTH := false
 BOARD_HAVE_QCOM_FM := false
@@ -124,8 +131,17 @@ TARGET_DISABLE_PERF_OPTIMIATIONS := false
 # privapp-permissions whitelisting (To Fix CTS :privappPermissionsMustBeEnforced)
 PRODUCT_PROPERTY_OVERRIDES += ro.control_privapp_permissions=enforce
 
+TARGET_DEFINES_DALVIK_HEAP := true
 $(call inherit-product, device/qcom/vendor-common/common64.mk)
-$(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
+
+#Product property overrides to configure the Dalvik heap
+PRODUCT_PROPERTY_OVERRIDES  += \
+	    dalvik.vm.heapstartsize=8m \
+	    dalvik.vm.heapsize=512m \
+	    dalvik.vm.heapgrowthlimit=256m \
+	    dalvik.vm.heaptargetutilization=0.75 \
+	    dalvik.vm.heapminfree=512k \
+	    dalvik.vm.heapmaxfree=8m
 
 ###########
 # Target naming
@@ -139,15 +155,15 @@ PRODUCT_PACKAGES += android.hardware.configstore@1.1-service
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
-ifeq ($(TARGET_USES_QMAA), true)
-ifneq ($(TARGET_USES_QMAA_OVERRIDE_WLAN), true)
-include device/qcom/wlan/default/wlan.mk
-else
-include device/qcom/wlan/holi/wlan.mk
-endif
-else
-include device/qcom/wlan/holi/wlan.mk
-endif
+#ifeq ($(TARGET_USES_QMAA), true)
+#ifneq ($(TARGET_USES_QMAA_OVERRIDE_WLAN), true)
+#include device/qcom/wlan/default/wlan.mk
+#else
+#include device/qcom/wlan/holi/wlan.mk
+#endif
+#else
+#include device/qcom/wlan/holi/wlan.mk
+#endif
 
 
 #----------------------------------------------------------------------
