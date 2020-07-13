@@ -171,7 +171,7 @@ VENDOR_RAMDISK_KERNEL_MODULES := proxy-consumer.ko \
 				qcom-arm-smmu-mod.ko \
 				phy-qcom-ufs.ko \
 				phy-qcom-ufs-qrbtc-sdm845.ko \
-				phy-qcom-ufs-qmp-v4-holi.ko\
+				phy-qcom-ufs-qmp-v3.ko\
 				ufshcd-crypto-qti.ko \
 				crypto-qti-common.ko \
 				crypto-qti-hwkm.ko \
