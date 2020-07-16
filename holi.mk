@@ -155,15 +155,15 @@ PRODUCT_PACKAGES += android.hardware.configstore@1.1-service
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
-#ifeq ($(TARGET_USES_QMAA), true)
-#ifneq ($(TARGET_USES_QMAA_OVERRIDE_WLAN), true)
-#include device/qcom/wlan/default/wlan.mk
-#else
-#include device/qcom/wlan/holi/wlan.mk
-#endif
-#else
-#include device/qcom/wlan/holi/wlan.mk
-#endif
+ifeq ($(TARGET_USES_QMAA), true)
+ifneq ($(TARGET_USES_QMAA_OVERRIDE_WLAN), true)
+include device/qcom/wlan/default/wlan.mk
+else
+include device/qcom/wlan/holi/wlan.mk
+endif
+else
+include device/qcom/wlan/holi/wlan.mk
+endif
 
 
 #----------------------------------------------------------------------

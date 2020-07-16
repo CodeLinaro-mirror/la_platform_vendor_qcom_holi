@@ -259,17 +259,17 @@ SOONG_CONFIG_ufsbsg_ufsframework := bsg
 #-----------------------------------------------------------------
 # wlan specific
 #-----------------------------------------------------------------
-#ifeq ($(strip $(BOARD_HAS_QCOM_WLAN)),true)
-#ifeq ($(TARGET_USES_QMAA), true)
-#ifneq ($(TARGET_USES_QMAA_OVERRIDE_WLAN), true)
-#include device/qcom/wlan/default/BoardConfigWlan.mk
-#else
-#include device/qcom/wlan/holi/BoardConfigWlan.mk
-#endif
-#else
-#include device/qcom/wlan/holi/BoardConfigWlan.mk
-#endif
-#endif
+ifeq ($(strip $(BOARD_HAS_QCOM_WLAN)),true)
+ifeq ($(TARGET_USES_QMAA), true)
+ifneq ($(TARGET_USES_QMAA_OVERRIDE_WLAN), true)
+include device/qcom/wlan/default/BoardConfigWlan.mk
+else
+include device/qcom/wlan/holi/BoardConfigWlan.mk
+endif
+else
+include device/qcom/wlan/holi/BoardConfigWlan.mk
+endif
+endif
 
 #################################################################################
 # This is the End of BoardConfig.mk file.
