@@ -6,7 +6,7 @@ ALLOW_MISSING_DEPENDENCIES=true
 # Default Android A/B configuration
 ENABLE_AB ?= true
 
-ENABLE_VIRTUAL_AB := false
+ENABLE_VIRTUAL_AB ?= true
 
 ifeq ($(ENABLE_VIRTUAL_AB), true)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
