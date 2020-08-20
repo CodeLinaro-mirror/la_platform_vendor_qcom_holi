@@ -109,21 +109,20 @@ BOARD_FLASH_BLOCK_SIZE := 131072 # (BOARD_KERNEL_PAGESIZE * 64)
 #    $(KERNEL_MODULES_OUT)/audio_adsp_loader.ko \
 #    $(KERNEL_MODULES_OUT)/audio_q6.ko \
 #    $(KERNEL_MODULES_OUT)/audio_usf.ko \
-#    $(KERNEL_MODULES_OUT)/audio_pinctrl_wcd.ko \
 #    $(KERNEL_MODULES_OUT)/audio_pinctrl_lpi.ko \
 #    $(KERNEL_MODULES_OUT)/audio_swr.ko \
 #    $(KERNEL_MODULES_OUT)/audio_wcd_core.ko \
 #    $(KERNEL_MODULES_OUT)/audio_swr_ctrl.ko \
-#    $(KERNEL_MODULES_OUT)/audio_wsa881x.ko \
+#    $(KERNEL_MODULES_OUT)/audio_wsa881x_analog.ko \
 #    $(KERNEL_MODULES_OUT)/audio_platform.ko \
-#    $(KERNEL_MODULES_OUT)/audio_hdmi.ko \
 #    $(KERNEL_MODULES_OUT)/audio_stub.ko \
 #    $(KERNEL_MODULES_OUT)/audio_wcd9xxx.ko \
 #    $(KERNEL_MODULES_OUT)/audio_mbhc.ko \
 #    $(KERNEL_MODULES_OUT)/audio_wcd938x.ko \
 #    $(KERNEL_MODULES_OUT)/audio_wcd938x_slave.ko \
+#    $(KERNEL_MODULES_OUT)/audio_wcd937x.ko \
+#    $(KERNEL_MODULES_OUT)/audio_wcd937x_slave.ko \
 #    $(KERNEL_MODULES_OUT)/audio_bolero_cdc.ko \
-#    $(KERNEL_MODULES_OUT)/audio_wsa_macro.ko \
 #    $(KERNEL_MODULES_OUT)/audio_va_macro.ko \
 #    $(KERNEL_MODULES_OUT)/audio_rx_macro.ko \
 #    $(KERNEL_MODULES_OUT)/audio_tx_macro.ko \
@@ -259,17 +258,17 @@ SOONG_CONFIG_ufsbsg_ufsframework := bsg
 #-----------------------------------------------------------------
 # wlan specific
 #-----------------------------------------------------------------
-#ifeq ($(strip $(BOARD_HAS_QCOM_WLAN)),true)
-#ifeq ($(TARGET_USES_QMAA), true)
-#ifneq ($(TARGET_USES_QMAA_OVERRIDE_WLAN), true)
-#include device/qcom/wlan/default/BoardConfigWlan.mk
-#else
-#include device/qcom/wlan/holi/BoardConfigWlan.mk
-#endif
-#else
-#include device/qcom/wlan/holi/BoardConfigWlan.mk
-#endif
-#endif
+ifeq ($(strip $(BOARD_HAS_QCOM_WLAN)),true)
+ifeq ($(TARGET_USES_QMAA), true)
+ifneq ($(TARGET_USES_QMAA_OVERRIDE_WLAN), true)
+include device/qcom/wlan/default/BoardConfigWlan.mk
+else
+include device/qcom/wlan/holi/BoardConfigWlan.mk
+endif
+else
+include device/qcom/wlan/holi/BoardConfigWlan.mk
+endif
+endif
 
 #################################################################################
 # This is the End of BoardConfig.mk file.

@@ -155,15 +155,15 @@ PRODUCT_PACKAGES += android.hardware.configstore@1.1-service
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
-#ifeq ($(TARGET_USES_QMAA), true)
-#ifneq ($(TARGET_USES_QMAA_OVERRIDE_WLAN), true)
-#include device/qcom/wlan/default/wlan.mk
-#else
-#include device/qcom/wlan/holi/wlan.mk
-#endif
-#else
-#include device/qcom/wlan/holi/wlan.mk
-#endif
+ifeq ($(TARGET_USES_QMAA), true)
+ifneq ($(TARGET_USES_QMAA_OVERRIDE_WLAN), true)
+include device/qcom/wlan/default/wlan.mk
+else
+include device/qcom/wlan/holi/wlan.mk
+endif
+else
+include device/qcom/wlan/holi/wlan.mk
+endif
 
 
 #----------------------------------------------------------------------
@@ -268,10 +268,6 @@ PRODUCT_PACKAGES += libqrtr
 # diag-router
 TARGET_HAS_DIAG_ROUTER := true
 
-# Context hub HAL
-PRODUCT_PACKAGES += \
-    android.hardware.contexthub@1.0-impl.generic \
-    android.hardware.contexthub@1.0-service
 
 # f2fs utilities
 PRODUCT_PACKAGES += \
@@ -314,21 +310,20 @@ DEVICE_MATRIX_FILE   := device/qcom/common/compatibility_matrix.xml
 #AUDIO_DLKM += audio_adsp_loader.ko
 #AUDIO_DLKM += audio_q6.ko
 #AUDIO_DLKM += audio_usf.ko
-#AUDIO_DLKM += audio_pinctrl_wcd.ko
 #AUDIO_DLKM += audio_swr.ko
 #AUDIO_DLKM += audio_wcd_core.ko
 #AUDIO_DLKM += audio_swr_ctrl.ko
-#AUDIO_DLKM += audio_wsa881x.ko
+#AUDIO_DLKM += audio_wsa881x_analog.ko
 #AUDIO_DLKM += audio_platform.ko
-#AUDIO_DLKM += audio_hdmi.ko
 #AUDIO_DLKM += audio_stub.ko
 #AUDIO_DLKM += audio_wcd9xxx.ko
 #AUDIO_DLKM += audio_mbhc.ko
 #AUDIO_DLKM += audio_native.ko
 #AUDIO_DLKM += audio_wcd938x.ko
 #AUDIO_DLKM += audio_wcd938x_slave.ko
+#AUDIO_DLKM += audio_wcd937x.ko
+#AUDIO_DLKM += audio_wcd937x_slave.ko
 #AUDIO_DLKM += audio_bolero_cdc.ko
-#AUDIO_DLKM += audio_wsa_macro.ko
 #AUDIO_DLKM += audio_va_macro.ko
 #AUDIO_DLKM += audio_rx_macro.ko
 #AUDIO_DLKM += audio_tx_macro.ko
