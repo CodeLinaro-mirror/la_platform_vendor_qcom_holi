@@ -6,8 +6,7 @@ ALLOW_MISSING_DEPENDENCIES=true
 # Default Android A/B configuration
 ENABLE_AB ?= true
 
-ENABLE_VIRTUAL_AB := false
-
+ENABLE_VIRTUAL_AB := true
 ifeq ($(ENABLE_VIRTUAL_AB), true)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
 endif
@@ -284,14 +283,7 @@ PRODUCT_PACKAGES += android.hardware.camera.provider@2.4-impl
 PRODUCT_PACKAGES += android.hardware.camera.provider@2.4-service_64
 
 DEVICE_FRAMEWORK_MANIFEST_FILE := device/qcom/holi/framework_manifest.xml
-
 DEVICE_MANIFEST_FILE := device/qcom/holi/manifest.xml
-
-# QCV allows multiple chipsets to be supported on a single vendor.
-# Add vintf device manifests for chipsets in Holi QCV family below.
-DEVICE_MANIFEST_SKUS := holi
-DEVICE_MANIFEST_HOLI_FILES := device/qcom/holi/manifest_holi.xml
-
 DEVICE_MATRIX_FILE   := device/qcom/common/compatibility_matrix.xml
 
 #Audio DLKM
