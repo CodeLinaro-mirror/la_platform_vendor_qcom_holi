@@ -383,6 +383,11 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_COPY_FILES += \
     device/qcom/holi/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
 
+#TEMP Change for METADATA encryption
+PRODUCT_PROPERTY_OVERRIDES += \
+     ro.crypto.dm_default_key.options_format.version = 2 \
+     ro.crypto.volume.metadata.method=dm-default-key
+
 ###################################################################################
 # This is the End of target.mk file.
 # Now, Pickup other split product.mk files:
