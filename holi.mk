@@ -7,9 +7,13 @@ ALLOW_MISSING_DEPENDENCIES=true
 ENABLE_AB ?= true
 
 ENABLE_VIRTUAL_AB := true
+
 ifeq ($(ENABLE_VIRTUAL_AB), true)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
 endif
+
+SHIPPING_API_LEVEL := 30
+PRODUCT_SHIPPING_API_LEVEL := $(SHIPPING_API_LEVEL)
 
 #Enable vm support
 TARGET_ENABLE_VM_SUPPORT := true
