@@ -82,6 +82,7 @@ TARGET_USERIMAGES_USE_F2FS := true
 BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
 BOARD_BOOTIMAGE_PARTITION_SIZE := 0x06000000
+BOARD_KERNEL-GKI_BOOTIMAGE_PARTITION_SIZE := $(BOARD_BOOTIMAGE_PARTITION_SIZE)
 BOARD_VENDOR_BOOTIMAGE_PARTITION_SIZE := 0x06000000
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 17179869184
 BOARD_PERSISTIMAGE_PARTITION_SIZE := 33554432
@@ -138,19 +139,19 @@ BOARD_FLASH_BLOCK_SIZE := 131072 # (BOARD_KERNEL_PAGESIZE * 64)
 #endif
 #endif
 
-ifneq (,$(findstring -gki_defconfig,$(KERNEL_DEFCONFIG)))
+ifeq (,$(findstring -qgki-debug_defconfig,$(KERNEL_DEFCONFIG)))
 $(warning #### GKI config ####)
 VENDOR_RAMDISK_KERNEL_MODULES := proxy-consumer.ko \
-				rpmh-regulator.ko \
+				rpm-smd-regulator.ko \
 				refgen.ko \
 				stub-regulator.ko \
-                                clk-dummy.ko \
+				clk-dummy.ko \
 				clk-qcom.ko \
-				clk-rpmh.ko \
+				clk-smd-rpm.ko \
 				gcc-holi.ko \
 				qnoc-holi.ko \
-				icc-bcm-voter.ko \
-				icc-rpmh.ko \
+				mpm.ko \
+				icc-rpm.ko \
 				pinctrl-msm.ko \
 				pinctrl-holi.ko \
 				_qcom_scm.ko \
@@ -165,7 +166,15 @@ VENDOR_RAMDISK_KERNEL_MODULES := proxy-consumer.ko \
 				crypto-qti-hwkm.ko \
 				hwkm.ko \
 				ufs-qcom.ko \
-				qbt_handler.ko
+				rpm-smd.ko \
+				qcom_ipcc.ko \
+				qcom_glink_rpm.ko \
+				qcom_glink_native.ko \
+				smem.ko \
+				qmi_helpers.ko \
+				subsystem_restart.ko \
+				qcom_glink_smem.ko \
+				qcom_hwspinlock.ko
 else
 $(warning #### QGKI config ####)
 endif
