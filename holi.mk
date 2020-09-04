@@ -188,6 +188,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
 
+# Enable incremental FS feature
+PRODUCT_PROPERTY_OVERRIDES += ro.incremental.enable=1
+
 ###########
 # Kernel configurations
 #Enable llvm support for kernel
