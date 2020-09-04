@@ -4,9 +4,6 @@
 #
 # TODO(b/124534788): Temporarily allow eng and debug LOCAL_MODULE_TAGS
 
-# Set SYSTEMEXT_SEPARATE_PARTITION_ENABLE if was not already set (set earlier via build.sh).
-SYSTEMEXT_SEPARATE_PARTITION_ENABLE = true
-
 TARGET_BOARD_PLATFORM := holi
 TARGET_BOOTLOADER_BOARD_NAME := holi
 
@@ -62,17 +59,9 @@ ifeq ($(ENABLE_AB), true)
 # Defines for enabling A/B builds
 AB_OTA_UPDATER := true
 
-ifeq ($(SYSTEMEXT_SEPARATE_PARTITION_ENABLE), true)
 TARGET_RECOVERY_FSTAB := device/qcom/holi/recovery.fstab
 else
-TARGET_RECOVERY_FSTAB := device/qcom/holi/recovery_noSysext.fstab
-endif
-else
-ifeq ($(SYSTEMEXT_SEPARATE_PARTITION_ENABLE), true)
 TARGET_RECOVERY_FSTAB := device/qcom/holi/recovery_non_AB.fstab
-else
-TARGET_RECOVERY_FSTAB := device/qcom/holi/recovery_non_AB_noSysext.fstab
-endif
 BOARD_CACHEIMAGE_PARTITION_SIZE := 268435456
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
 endif
@@ -93,6 +82,7 @@ TARGET_USERIMAGES_USE_F2FS := true
 BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
 BOARD_BOOTIMAGE_PARTITION_SIZE := 0x06000000
+BOARD_KERNEL-GKI_BOOTIMAGE_PARTITION_SIZE := $(BOARD_BOOTIMAGE_PARTITION_SIZE)
 BOARD_VENDOR_BOOTIMAGE_PARTITION_SIZE := 0x06000000
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 17179869184
 BOARD_PERSISTIMAGE_PARTITION_SIZE := 33554432
@@ -149,19 +139,19 @@ BOARD_FLASH_BLOCK_SIZE := 131072 # (BOARD_KERNEL_PAGESIZE * 64)
 #endif
 #endif
 
-ifneq (,$(findstring -gki_defconfig,$(KERNEL_DEFCONFIG)))
+ifeq (,$(findstring -qgki-debug_defconfig,$(KERNEL_DEFCONFIG)))
 $(warning #### GKI config ####)
 VENDOR_RAMDISK_KERNEL_MODULES := proxy-consumer.ko \
-				rpmh-regulator.ko \
+				rpm-smd-regulator.ko \
 				refgen.ko \
 				stub-regulator.ko \
-                                clk-dummy.ko \
+				clk-dummy.ko \
 				clk-qcom.ko \
-				clk-rpmh.ko \
+				clk-smd-rpm.ko \
 				gcc-holi.ko \
 				qnoc-holi.ko \
-				icc-bcm-voter.ko \
-				icc-rpmh.ko \
+				mpm.ko \
+				icc-rpm.ko \
 				pinctrl-msm.ko \
 				pinctrl-holi.ko \
 				_qcom_scm.ko \
@@ -176,7 +166,15 @@ VENDOR_RAMDISK_KERNEL_MODULES := proxy-consumer.ko \
 				crypto-qti-hwkm.ko \
 				hwkm.ko \
 				ufs-qcom.ko \
-				qbt_handler.ko
+				rpm-smd.ko \
+				qcom_ipcc.ko \
+				qcom_glink_rpm.ko \
+				qcom_glink_native.ko \
+				smem.ko \
+				qmi_helpers.ko \
+				subsystem_restart.ko \
+				qcom_glink_smem.ko \
+				qcom_hwspinlock.ko
 else
 $(warning #### QGKI config ####)
 endif
@@ -184,7 +182,7 @@ endif
 TARGET_USES_ION := true
 TARGET_USES_NEW_ION_API :=true
 
-BOARD_KERNEL_CMDLINE := console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0x04C8C000 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 androidboot.usbcontroller=4e00000.dwc3 swiotlb=2048 loop.max_part=7 cgroup.memory=nokmem,nosocket
+BOARD_KERNEL_CMDLINE := console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0x04C8C000 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 androidboot.usbcontroller=4e00000.dwc3 swiotlb=0 loop.max_part=7 cgroup.memory=nokmem,nosocket
 
 BOARD_KERNEL_BASE        := 0x00000000
 BOARD_KERNEL_PAGESIZE    := 4096
