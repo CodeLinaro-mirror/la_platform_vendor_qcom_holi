@@ -14,6 +14,9 @@ endif
 #Enable vm support
 TARGET_ENABLE_VM_SUPPORT := true
 
+# Switch out sdcardfs for fusefs for emulated storage
+$(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
+
 # For QSSI builds, we should skip building the system image. Instead we build the
 # "non-system" images (that we support).
 
