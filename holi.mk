@@ -398,6 +398,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
      ro.crypto.dm_default_key.options_format.version = 2 \
      ro.crypto.volume.metadata.method=dm-default-key
 
+# Enable Lights hal
+PRODUCT_PACKAGES += lights.qcom
+PRODUCT_PACKAGES += android.hardware.lights-service.qti
+
 ###################################################################################
 # This is the End of target.mk file.
 # Now, Pickup other split product.mk files:
