@@ -142,8 +142,6 @@ PRODUCT_DEVICE := holi
 PRODUCT_BRAND := qti
 PRODUCT_MODEL := Holi for arm64
 
-PRODUCT_PACKAGES += android.hardware.configstore@1.1-service
-
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
