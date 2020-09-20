@@ -1,8 +1,6 @@
 BUILD_BROKEN_DUP_RULES := true
 TEMPORARY_DISABLE_PATH_RESTRICTIONS := true
 
-ALLOW_MISSING_DEPENDENCIES=true
-
 # Default Android A/B configuration
 ENABLE_AB ?= true
 
@@ -390,6 +388,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PROPERTY_OVERRIDES += \
      ro.crypto.dm_default_key.options_format.version = 2 \
      ro.crypto.volume.metadata.method=dm-default-key
+
+# Enable Lights hal
+PRODUCT_PACKAGES += lights.qcom
+PRODUCT_PACKAGES += android.hardware.lights-service.qti
 
 ###################################################################################
 # This is the End of target.mk file.
