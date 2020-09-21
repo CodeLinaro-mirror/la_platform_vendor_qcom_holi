@@ -151,6 +151,7 @@ VENDOR_RAMDISK_KERNEL_MODULES := proxy-consumer.ko \
 				clk-qcom.ko \
 				clk-smd-rpm.ko \
 				gcc-holi.ko \
+				qnoc-qos.ko \
 				qnoc-holi.ko \
 				mpm.ko \
 				icc-rpm.ko \
