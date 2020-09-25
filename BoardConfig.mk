@@ -177,7 +177,13 @@ VENDOR_RAMDISK_KERNEL_MODULES := proxy-consumer.ko \
 				qmi_helpers.ko \
 				subsystem_restart.ko \
 				qcom_glink_smem.ko \
-				qcom_hwspinlock.ko
+				qcom_hwspinlock.ko \
+				qbt_handler.ko \
+				qcom_soc_wdt.ko \
+				qcom_wdt_core.ko \
+				qpnp-power-on.ko \
+				msm-poweroff.ko \
+				memory_dump_v2.ko
 else
 $(warning #### QGKI config ####)
 endif
