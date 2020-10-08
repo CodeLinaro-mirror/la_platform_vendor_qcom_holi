@@ -1,8 +1,6 @@
 BUILD_BROKEN_DUP_RULES := true
 TEMPORARY_DISABLE_PATH_RESTRICTIONS := true
 
-ALLOW_MISSING_DEPENDENCIES=true
-
 # Default Android A/B configuration
 ENABLE_AB ?= true
 
@@ -14,9 +12,6 @@ endif
 
 SHIPPING_API_LEVEL := 30
 PRODUCT_SHIPPING_API_LEVEL := $(SHIPPING_API_LEVEL)
-
-#Enable vm support
-TARGET_ENABLE_VM_SUPPORT := true
 
 # Switch out sdcardfs for fusefs for emulated storage
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
@@ -87,6 +82,7 @@ TARGET_USES_QMAA_OVERRIDE_KMGK := true
 TARGET_USES_QMAA_OVERRIDE_VPP := true
 TARGET_USES_QMAA_OVERRIDE_GP := true
 TARGET_USES_QMAA_OVERRIDE_SPCOM_UTEST := true
+TARGET_USES_QMAA_OVERRIDE_PERF := true
 
 #Full QMAA HAL List
 QMAA_HAL_LIST := audio video camera display sensors gps
@@ -123,7 +119,6 @@ $(call inherit-product, build/make/target/product/gsi_keys.mk)
 
 BOARD_HAVE_BLUETOOTH := false
 BOARD_HAVE_QCOM_FM := false
-TARGET_DISABLE_PERF_OPTIMIATIONS := false
 
 # privapp-permissions whitelisting (To Fix CTS :privappPermissionsMustBeEnforced)
 PRODUCT_PROPERTY_OVERRIDES += ro.control_privapp_permissions=enforce
@@ -147,8 +142,6 @@ PRODUCT_DEVICE := holi
 PRODUCT_BRAND := qti
 PRODUCT_MODEL := Holi for arm64
 
-PRODUCT_PACKAGES += android.hardware.configstore@1.1-service
-
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
@@ -162,6 +155,20 @@ else
 include device/qcom/wlan/holi/wlan.mk
 endif
 
+#----------------------------------------------------------------------
+# perf specific
+#----------------------------------------------------------------------
+ifeq ($(TARGET_USES_QMAA), true)
+    ifneq ($(TARGET_USES_QMAA_OVERRIDE_PERF), true)
+        TARGET_DISABLE_PERF_OPTIMIZATIONS := true
+    else
+        TARGET_DISABLE_PERF_OPTIMIZATIONS := false
+    endif
+else
+    TARGET_DISABLE_PERF_OPTIMIZATIONS := false
+endif
+
+# /* Disable perf opts */
 
 #----------------------------------------------------------------------
 # audio specific
@@ -189,8 +196,7 @@ TARGET_USES_RRO := true
 
 # system prop for Bluetooth SOC type
 PRODUCT_PROPERTY_OVERRIDES += \
-    vendor.qcom.bluetooth.soc=hastings \
-    ro.sf.lcd_density=560
+    vendor.qcom.bluetooth.soc=hastings
 
 
 TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
@@ -353,7 +359,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_FULL_TREBLE_OVERRIDE := true
 PRODUCT_VENDOR_MOVE_ENABLED := true
 PRODUCT_COMPATIBLE_PROPERTY_OVERRIDE := true
-BOARD_SYSTEMSDK_VERSIONS := 28
 BOARD_VNDK_VERSION := current
 TARGET_MOUNT_POINTS_SYMLINKS := false
 
