@@ -395,6 +395,10 @@ PRODUCT_PACKAGES += telephony-ext
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.vendor.radio.enableadvancedscan=true
 
+# Property to disable ZSL mode
+PRODUCT_PROPERTY_OVERRIDES += \
+    camera.disable_zsl_mode=1
+
 PRODUCT_COPY_FILES += \
     device/qcom/holi/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
 
