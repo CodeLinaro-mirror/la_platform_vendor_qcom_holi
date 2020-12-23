@@ -183,6 +183,8 @@ VENDOR_RAMDISK_KERNEL_MODULES := proxy-consumer.ko \
 				memory_dump_v2.ko \
 				sdhci-msm.ko \
 				cqhci.ko \
+				cqhci-crypto.ko \
+				cqhci-crypto-qti.ko \
 				qbt_handler.ko
 else
 $(warning #### QGKI config ####)
