@@ -162,6 +162,7 @@ VENDOR_RAMDISK_KERNEL_MODULES := proxy-consumer.ko \
 				icc-rpm.ko \
 				pinctrl-msm.ko \
 				pinctrl-holi.ko \
+				pinctrl-blair.ko \
 				_qcom_scm.ko \
 				secure_buffer.ko \
 				iommu-logger.ko \
