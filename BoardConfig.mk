@@ -154,6 +154,7 @@ VENDOR_RAMDISK_KERNEL_MODULES := proxy-consumer.ko \
 				clk-dummy.ko \
 				clk-qcom.ko \
 				clk-smd-rpm.ko \
+				gcc-blair.ko \
 				gcc-holi.ko \
 				qnoc-qos.ko \
 				qnoc-holi.ko \
@@ -161,13 +162,15 @@ VENDOR_RAMDISK_KERNEL_MODULES := proxy-consumer.ko \
 				icc-rpm.ko \
 				pinctrl-msm.ko \
 				pinctrl-holi.ko \
+				pinctrl-blair.ko \
 				_qcom_scm.ko \
 				secure_buffer.ko \
 				iommu-logger.ko \
 				qcom-arm-smmu-mod.ko \
 				phy-qcom-ufs.ko \
 				phy-qcom-ufs-qrbtc-sdm845.ko \
-				phy-qcom-ufs-qmp-v3.ko\
+				phy-qcom-ufs-qmp-v3.ko \
+				phy-qcom-ufs-qmp-v4-yupik.ko \
 				ufshcd-crypto-qti.ko \
 				crypto-qti-common.ko \
 				crypto-qti-hwkm.ko \
