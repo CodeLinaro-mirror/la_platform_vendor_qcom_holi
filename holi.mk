@@ -210,8 +210,7 @@ PRODUCT_PROPERTY_OVERRIDES += ro.incremental.enable=1
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.soc.manufacturer=QTI
 
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.soc.model=SM4350
+PRODUCT_PACKAGES += init.qti.early_init.sh
 
 ###########
 # Kernel configurations
