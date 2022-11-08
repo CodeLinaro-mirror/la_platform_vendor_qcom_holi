@@ -408,6 +408,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
      ro.crypto.dm_default_key.options_format.version = 2 \
      ro.crypto.volume.metadata.method=dm-default-key
 
+#property to enable single ims registration
+PRODUCT_PROPERTY_OVERRIDES += \
+     persist.vendor.rcs.singlereg.feature = 1
+
 # Enable Lights hal
 PRODUCT_PACKAGES += lights.qcom
 PRODUCT_PACKAGES += android.hardware.lights-service.qti
